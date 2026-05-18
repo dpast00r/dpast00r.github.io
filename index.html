@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Pastoor — Resume</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050d1a;
+      --surface: #0a1628;
+      --border: #1a2e4a;
+      --accent: #ff8c00;
+      --accent-light: #ffaa33;
+      --text: #ffd280;
+      --muted: #a07840;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(5, 13, 26, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* LAYOUT */
+    .page { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+    section { padding: 5rem 0 3rem; }
+    section + section { padding-top: 0; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0 0; }
+
+    /* HEADER */
+    #header {
+      padding-top: 7rem;
+      padding-bottom: 3rem;
+    }
+
+    .header-tag {
+      display: inline-block;
+      background: rgba(255, 140, 0, 0.12);
+      color: var(--accent-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 140, 0, 0.3);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-title {
+      font-size: 1.1rem;
+      color: var(--accent-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-bar a { color: var(--muted); text-decoration: none; }
+    .contact-bar a:hover { color: var(--accent-light); }
+
+    .summary {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.75;
+    }
+
+    /* SECTION HEADINGS */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+
+    /* EXPERIENCE */
+    .job { margin-bottom: 2.5rem; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .job-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .job-dates {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .job-company {
+      font-size: 0.875rem;
+      color: var(--accent-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .job ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .job li {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .job li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill {
+      background: rgba(255, 140, 0, 0.1);
+      border: 1px solid rgba(255, 140, 0, 0.25);
+      color: var(--accent-light);
+      border-radius: 6px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* CONTACT SECTION */
+    #contact { text-align: center; padding-bottom: 4rem; }
+    #contact .summary { margin: 0 auto 2rem; }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+    .btn-primary:hover { background: #e07d00; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1rem; }
+      .job-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#header">Daniel Pastoor</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <section id="header">
+      <div class="header-tag">Open to new opportunities</div>
+      <h1>Daniel Pastoor</h1>
+      <div class="header-title">Customer Success &amp; Account Management Professional</div>
+      <div class="contact-bar">
+        <a href="mailto:dnpastoor@gmail.com">dnpastoor@gmail.com</a>
+        <a href="https://www.linkedin.com/in/daniel-p-8b4b3b73/" target="_blank">LinkedIn</a>
+        <span>Escondido, CA</span>
+        <span>760-704-9657</span>
+      </div>
+      <p class="summary">
+        Customer success and account management professional with 6+ years of experience in SaaS and real estate technology. Proven track record leading enterprise client relationships, driving platform adoption, and resolving complex technical escalations across CRM, marketing automation, and MLS-integrated systems. Skilled at facilitating relationships between clients, engineering, and product teams.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">Experience</div>
+      <h2>Work History</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Senior Partner Specialist</span>
+          <span class="job-dates">Mar 2026 – May 2026</span>
+        </div>
+        <div class="job-company">Inside Real Estate</div>
+        <ul>
+          <li>Served as key liaison between clients, engineering, and product teams to resolve complex technical issues</li>
+          <li>Managed 8–10 high-priority escalations per week across 6 key enterprise accounts, resolving most within 2 business days</li>
+          <li>Diagnosed root causes of issues across CRM, marketing automation, and MLS-integrated platforms</li>
+          <li>Tracked and monitored an average of 40 support cases at any given time</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Customer Success Manager</span>
+          <span class="job-dates">Oct 2025 – Mar 2026</span>
+        </div>
+        <div class="job-company">Inside Real Estate</div>
+        <ul>
+          <li>Drove adoption of the BoldTrail platform across a book of 250+ enterprise real estate brokerages</li>
+          <li>Partnered with brokerage leadership to enhance KPIs including agent engagement and marketing automation utilization</li>
+          <li>Led strategic initiatives, product rollouts, and training programs for successful implementation</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Senior Account Coordinator</span>
+          <span class="job-dates">Jan 2024 – Oct 2025</span>
+        </div>
+        <div class="job-company">Inside Real Estate</div>
+        <ul>
+          <li>Managed a portfolio of 50+ enterprise customer accounts with a focus on satisfaction and retention</li>
+          <li>Collaborated cross-functionally to resolve escalations and deliver on client commitments</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Enterprise Account Coordinator</span>
+          <span class="job-dates">Apr 2022 – Jan 2024</span>
+        </div>
+        <div class="job-company">Inside Real Estate</div>
+        <ul>
+          <li>Organized and managed 2–3 escalations per week for a portfolio of 50+ enterprise accounts, each supporting 100+ agents</li>
+          <li>Built custom Salesforce reports and dashboards to track platform engagement and adoption metrics</li>
+          <li>Developed Salesforce reports to surface cancellation and churn trends, enabling proactive intervention</li>
+          <li>Shared data-driven insights with the broader account team, equipping colleagues with actionable visibility</li>
+          <li>Attended weekly product meetings as the voice of the customer, advocating for client needs</li>
+          <li>Partnered with onboarding and implementation teams to ensure seamless client go-lives</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Support Team Lead</span>
+          <span class="job-dates">Oct 2021 – Apr 2022</span>
+        </div>
+        <div class="job-company">Inside Real Estate</div>
+        <ul>
+          <li>Mentored and coached a team of 5 support specialists on product knowledge, time management, and soft skills</li>
+          <li>Maintained personal metrics while overseeing team performance, sustaining a 90%+ customer satisfaction rating</li>
+          <li>Resolved escalated customer issues and briefed leadership on team progress and blockers</li>
+          <li>Identified barriers to team success and implemented targeted improvement initiatives</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Support Specialist</span>
+          <span class="job-dates">Jun 2020 – Oct 2021</span>
+        </div>
+        <div class="job-company">Inside Real Estate</div>
+        <ul>
+          <li>Resolved 20+ inbound cases per day across calls, emails, and chats with a focus on first-contact resolution</li>
+          <li>Escalated product issues to the development team and flagged high-risk clients to Customer Success Managers</li>
+          <li>Acted as the voice of the customer by surfacing issues to appropriate internal departments</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">Account Manager, Client Services</span>
+          <span class="job-dates">Jun 2017 – Apr 2020</span>
+        </div>
+        <div class="job-company">LightBox · Carlsbad, CA</div>
+        <ul>
+          <li>Served commercial real estate professionals at a platform serving 50,000+ CRE brokers, banks, lenders, and appraisal firms</li>
+          <li>Delivered training, onboarding, and best-practice guidance across a complex SaaS platform</li>
+          <li>Maintained deep product knowledge and contributed to testing of new features and functionality</li>
+          <li>Coordinated with Development, Sales, Design, Research, Accounting, and Marketing teams</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <hr>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Skills</div>
+      <h2>Core Competencies</h2>
+      <div class="skills-grid">
+        <span class="skill">Customer Success</span>
+        <span class="skill">Enterprise Account Management</span>
+        <span class="skill">Technical Escalation Management</span>
+        <span class="skill">CRM &amp; Marketing Automation</span>
+        <span class="skill">SaaS Platform Adoption</span>
+        <span class="skill">Cross-functional Collaboration</span>
+        <span class="skill">Team Leadership &amp; Coaching</span>
+        <span class="skill">KPI Management</span>
+        <span class="skill">Salesforce</span>
+        <span class="skill">MLS-Integrated Systems</span>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Contact</div>
+      <h2>Let's connect</h2>
+      <p class="summary">
+        I'm actively looking for my next opportunity in customer success or account management.
+        Feel free to reach out — I'd love to chat.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:dnpastoor@gmail.com">Email me</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/daniel-p-8b4b3b73/" target="_blank">LinkedIn</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    Daniel Pastoor &mdash; Escondido, CA &mdash; &copy; 2026
+  </footer>
+
+</body>
+</html>
